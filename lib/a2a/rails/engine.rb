@@ -20,7 +20,7 @@ require_relative "../utils/rails_detection"
 #
 module A2A
   module Rails
-    class Engine < Rails::Engine
+    class Engine < ::Rails::Engine
       extend A2A::Utils::RailsDetection
 
       isolate_namespace A2A::Rails

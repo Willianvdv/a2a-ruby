@@ -90,7 +90,7 @@ module A2A
     # Represents the status of a task
     #
     class TaskStatus < A2A::Types::BaseModel
-      attr_reader :state, :message, :progress, :result, :error, :updated_at
+      attr_reader :state, :message, :progress, :result, :error, :updated_at, :timestamp
 
       ##
       # Initialize a new task status
@@ -101,13 +101,15 @@ module A2A
       # @param result [Object, nil] Task result (for completed tasks)
       # @param error [Hash, nil] Error information (for failed tasks)
       # @param updated_at [String, nil] ISO 8601 timestamp of last update
-      def initialize(state:, message: nil, progress: nil, result: nil, error: nil, updated_at: nil)
+      # @param timestamp [String, nil] ISO 8601 timestamp (A2A spec field)
+      def initialize(state:, message: nil, progress: nil, result: nil, error: nil, updated_at: nil, timestamp: nil)
         @state = state
         @message = message
         @progress = progress
         @result = result
         @error = error
         @updated_at = updated_at || Time.now.utc.iso8601
+        @timestamp = timestamp
 
         validate!
       end

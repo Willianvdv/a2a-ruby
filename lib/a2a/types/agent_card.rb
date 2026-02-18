@@ -37,11 +37,11 @@ module A2A
       # @param description [String] Agent description (required)
       # @param version [String] Agent version (required)
       # @param url [String] Primary agent URL (required)
-      # @param preferred_transport [String] Preferred transport protocol (required)
+      # @param preferred_transport [String] Preferred transport protocol (defaults to "JSONRPC")
       # @param skills [Array<AgentSkill>] Agent skills (required)
       # @param capabilities [AgentCapabilities] Agent capabilities (required)
-      # @param default_input_modes [Array<String>] Default input modes (required)
-      # @param default_output_modes [Array<String>] Default output modes (required)
+      # @param default_input_modes [Array<String>] Default input modes (defaults to ["text"])
+      # @param default_output_modes [Array<String>] Default output modes (defaults to ["text"])
       # @param additional_interfaces [Array<AgentInterface>, nil] Additional interfaces
       # @param security [Array<String>, nil] Security requirements
       # @param security_schemes [Hash<String, SecurityScheme>, nil] Security scheme definitions
@@ -51,8 +51,8 @@ module A2A
       # @param signatures [Array<AgentCardSignature>, nil] JWS signatures
       # @param documentation_url [String, nil] Documentation URL
       # @param icon_url [String, nil] Icon URL
-      def initialize(name:, description:, version:, url:, preferred_transport:, skills:,
-                     capabilities:, default_input_modes:, default_output_modes:,
+      def initialize(name:, description:, version:, url:, preferred_transport: "JSONRPC", skills:,
+                     capabilities:, default_input_modes: ["text"], default_output_modes: ["text"],
                      additional_interfaces: nil, security: nil, security_schemes: nil,
                      provider: nil, protocol_version: nil, supports_authenticated_extended_card: nil,
                      signatures: nil, documentation_url: nil, icon_url: nil)
@@ -132,8 +132,10 @@ module A2A
       end
 
       def validate!
-        validate_required(:name, :description, :version, :url, :preferred_transport,
-                          :skills, :capabilities, :default_input_modes, :default_output_modes)
+        validate_required(:name, :description, :version, :url)
+        # Skills and capabilities are required but can be empty
+        raise ArgumentError, "skills is required" if @skills.nil?
+        raise ArgumentError, "capabilities is required" if @capabilities.nil?
         validate_inclusion(:preferred_transport, VALID_TRANSPORTS)
         validate_array_type(:skills, AgentSkill)
         validate_type(:capabilities, AgentCapabilities)

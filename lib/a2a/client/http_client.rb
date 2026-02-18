@@ -63,7 +63,7 @@ module A2A
         else
           # Use HTTP GET for basic agent card
           response = execute_with_middleware({}, context || {}) do |_req, _ctx|
-            @connection.get("/agent-card") do |request|
+            @connection.get("/.well-known/agent-card.json") do |request|
               request.headers.merge!(@config.all_headers)
             end
           end
@@ -305,7 +305,7 @@ module A2A
       # @param context [Hash] The request context
       # @return [Message] The response message
       def send_sync_message(message, context)
-        request = build_json_rpc_request("message/send", message.to_h)
+        request = build_json_rpc_request("message/send", { message: message.to_h })
         response = execute_with_middleware(request, context) do |req, _ctx|
           send_json_rpc_request(req)
         end
@@ -320,7 +320,7 @@ module A2A
       # @param context [Hash] The request context
       # @return [Enumerator] Stream of response messages
       def send_streaming_message(message, context)
-        request = build_json_rpc_request("message/stream", message.to_h)
+        request = build_json_rpc_request("message/stream", { message: message.to_h })
 
         execute_with_middleware(request, context) do |req, _ctx|
           send_streaming_request(req)
