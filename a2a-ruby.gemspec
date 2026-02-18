@@ -49,7 +49,7 @@ Gem::Specification.new do |spec|
   # Core runtime dependencies - minimal and compatible
   spec.add_dependency "activesupport", ">= 6.0", "< 8.0"
   spec.add_dependency "concurrent-ruby", "~> 1.0"
-  spec.add_dependency "faraday", "~> 2.0"
+  spec.add_dependency "faraday", ">= 1.8", "< 3.0"
   spec.add_dependency "jwt", "~> 2.0"
   spec.add_dependency "rack", ">= 2.0", "< 4.0"
 
@@ -57,7 +57,7 @@ Gem::Specification.new do |spec|
   spec.add_dependency "redis", ">= 4.0", "< 6.0"
 
   # Web server support
-  spec.add_dependency "puma", ">= 5.0", "< 7.0"
+  spec.add_dependency "puma", ">= 5.0", "< 8.0"
 
   # Development dependencies
   spec.add_development_dependency "rspec", "~> 3.12"
